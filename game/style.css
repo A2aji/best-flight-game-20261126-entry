@@ -1,0 +1,128 @@
+/* Sunreef Run — HUD and menu styling. Bright daylight UI: dark navy panels,
+   amber and cyan lit text, big numbers that read at a glance. */
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #7ec8f0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #eaf6ff;
+}
+#scene, #scene canvas { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.hud-panel {
+  background: rgba(8, 24, 40, 0.72);
+  border: 1px solid rgba(87, 230, 255, 0.45);
+  border-radius: 10px;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(87, 230, 255, 0.08);
+  backdrop-filter: blur(2px);
+}
+#hudTop {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.hud-group { display: flex; gap: 4px; padding: 8px 14px; }
+.hud-item { display: flex; flex-direction: column; align-items: center; min-width: 92px; }
+.hud-label { font-size: 11px; letter-spacing: 2px; color: #57e6ff; font-weight: 700; }
+.hud-value {
+  font-size: 26px; font-weight: 800; color: #ffd23f; line-height: 1.15;
+  text-shadow: 0 0 10px rgba(255, 210, 63, 0.55); font-variant-numeric: tabular-nums;
+}
+#compassWrap { padding: 8px 10px 10px; flex: 1; max-width: 460px; }
+#compass { position: relative; height: 34px; overflow: hidden; }
+#compassTicks { position: absolute; inset: 0; }
+.compass-tick {
+  position: absolute; top: 2px; transform: translateX(-50%);
+  font-size: 15px; font-weight: 700; color: #eaf6ff; white-space: nowrap;
+}
+#compassNeedle {
+  position: absolute; left: 50%; top: 16px; transform: translateX(-50%);
+  color: #ffb020; font-size: 16px; text-shadow: 0 0 8px rgba(255, 176, 32, 0.8);
+}
+#compassTarget {
+  position: absolute; top: 0; transform: translateX(-50%);
+  color: #7dff8a; font-size: 13px; text-shadow: 0 0 8px rgba(125, 255, 138, 0.9);
+}
+
+#hudBottomLeft { position: absolute; left: 12px; bottom: 12px; padding: 10px 14px; width: 300px; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 5px 0; }
+.bar-label { font-size: 13px; font-weight: 700; color: #eaf6ff; width: 84px; letter-spacing: 1px; }
+.bar { flex: 1; height: 14px; background: rgba(255, 255, 255, 0.14); border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 7px; transition: width 0.15s linear; }
+.bar-fill.thr { background: linear-gradient(90deg, #14b8a6, #57e6ff); }
+.bar-fill.fuel { background: linear-gradient(90deg, #ffb020, #ffd23f); }
+.bar-fill.hull { background: linear-gradient(90deg, #2fbf71, #7dff8a); }
+.bar-fill.low { background: linear-gradient(90deg, #e14b32, #ff7b24) !important; }
+
+#hudBottomRight { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+#objective {
+  padding: 8px 14px; font-size: 16px; font-weight: 800; letter-spacing: 1px;
+  color: #ffd23f; text-shadow: 0 0 10px rgba(255, 210, 63, 0.5); white-space: nowrap;
+}
+#attitude { border-radius: 50%; box-shadow: 0 0 14px rgba(0, 0, 0, 0.4); background: rgba(8, 24, 40, 0.6); }
+
+#reticle {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-size: 22px; font-weight: 300; color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+}
+#toast {
+  position: absolute; left: 50%; top: 22%; transform: translateX(-50%) scale(0.95);
+  padding: 10px 22px; font-size: 20px; font-weight: 800; letter-spacing: 1px;
+  color: #ffd23f; background: rgba(8, 24, 40, 0.78);
+  border: 1px solid rgba(255, 210, 63, 0.6); border-radius: 10px;
+  opacity: 0; transition: opacity 0.25s, transform 0.25s; white-space: nowrap;
+  text-shadow: 0 0 10px rgba(255, 210, 63, 0.5);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+#muteButton {
+  position: fixed; right: 12px; top: 92px; z-index: 6;
+  background: rgba(8, 24, 40, 0.72); color: #eaf6ff;
+  border: 1px solid rgba(87, 230, 255, 0.45); border-radius: 8px;
+  padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(6, 20, 36, 0.45);
+}
+.card {
+  background: rgba(8, 24, 40, 0.88);
+  border: 1px solid rgba(87, 230, 255, 0.5); border-radius: 16px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  padding: 34px 44px; text-align: center; max-width: 560px;
+}
+.card h1 {
+  margin: 0 0 6px; font-size: 46px; letter-spacing: 4px; color: #ffd23f;
+  text-shadow: 0 0 18px rgba(255, 210, 63, 0.55);
+}
+.tagline { font-size: 17px; color: #cfeefb; margin: 4px 0 18px; line-height: 1.5; }
+.controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px;
+  font-size: 15px; color: #eaf6ff; text-align: left; margin: 0 auto 14px; max-width: 440px;
+}
+.controls b { color: #57e6ff; }
+.tips { font-size: 14px; color: #9fc6dd; line-height: 1.5; margin: 0 0 20px; }
+.big-button {
+  background: linear-gradient(180deg, #ffb020, #ff8c2f); color: #241300;
+  border: none; border-radius: 12px; padding: 14px 42px;
+  font-size: 22px; font-weight: 900; letter-spacing: 2px; cursor: pointer;
+  box-shadow: 0 4px 0 #b25e00, 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+.big-button:hover { filter: brightness(1.08); }
+.big-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b25e00; }
+.ghost-button {
+  display: block; margin: 14px auto 0; background: transparent; color: #9fc6dd;
+  border: 1px solid rgba(159, 198, 221, 0.5); border-radius: 8px;
+  padding: 8px 18px; font-size: 14px; cursor: pointer;
+}
+.hint { font-size: 13px; color: #9fc6dd; margin: 12px 0 0; }
+.crash-reason { font-size: 22px; font-weight: 800; color: #ff7b6b; letter-spacing: 1px; margin: 6px 0; }
+.score-line { font-size: 16px; color: #eaf6ff; margin: 4px 0 20px; }
+.final-score { font-size: 40px; font-weight: 900; color: #7dff8a; margin: 8px 0 4px; text-shadow: 0 0 16px rgba(125, 255, 138, 0.5); }
+.breakdown { font-size: 15px; color: #cfeefb; line-height: 1.7; margin: 4px 0 20px; }

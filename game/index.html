@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunreef Run — Island Flight</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<!-- In-flight HUD -->
+<div id="hud" class="hidden">
+  <div id="hudTop">
+    <div class="hud-panel hud-group">
+      <div class="hud-item"><span class="hud-label">ALT</span><span class="hud-value" id="altValue">0 FT</span></div>
+      <div class="hud-item"><span class="hud-label">SPD</span><span class="hud-value" id="spdValue">0 KT</span></div>
+      <div class="hud-item"><span class="hud-label">HDG</span><span class="hud-value" id="hdgValue">000°</span></div>
+    </div>
+    <div class="hud-panel" id="compassWrap">
+      <div id="compass"><div id="compassTicks"></div><div id="compassTarget">◆</div><div id="compassNeedle">▲</div></div>
+    </div>
+    <div class="hud-panel hud-group">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="scoreValue">0</span></div>
+      <div class="hud-item"><span class="hud-label">TIME</span><span class="hud-value" id="timeValue">0:00</span></div>
+      <div class="hud-item"><span class="hud-label">RINGS</span><span class="hud-value" id="ringsValue">0/6</span></div>
+    </div>
+  </div>
+
+  <div id="hudBottomLeft" class="hud-panel">
+    <div class="bar-row"><span class="bar-label" id="thrText">THR 0%</span><div class="bar"><div class="bar-fill thr" id="thrFill"></div></div></div>
+    <div class="bar-row"><span class="bar-label" id="fuelText">FUEL 100%</span><div class="bar"><div class="bar-fill fuel" id="fuelFill"></div></div></div>
+    <div class="bar-row"><span class="bar-label" id="hullText">HULL 100%</span><div class="bar"><div class="bar-fill hull" id="hullFill"></div></div></div>
+  </div>
+
+  <div id="hudBottomRight">
+    <div id="objective" class="hud-panel">FLY THROUGH RING 1</div>
+    <canvas id="attitude" width="140" height="140" aria-label="Attitude indicator"></canvas>
+  </div>
+
+  <div id="reticle">+</div>
+  <div id="toast"></div>
+</div>
+
+<button id="muteButton" class="hidden">🔊 SOUND ON</button>
+
+<!-- Menu -->
+<div id="menuScreen" class="screen">
+  <div class="card">
+    <h1>SUNREEF RUN</h1>
+    <p class="tagline">Fly the island hopper through six glowing rings,<br>then bring her home on Runway 09.</p>
+    <div class="controls">
+      <div><b>↑ / ↓</b> climb &amp; descend</div>
+      <div><b>← / →</b> bank &amp; turn</div>
+      <div><b>W / S</b> throttle up &amp; down</div>
+      <div><b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>M</b> sound</div>
+    </div>
+    <p class="tips">Watch your fuel — every ring tops it up a little. Gentle, slow and level wins the landing; anything else is a very expensive splash.</p>
+    <button id="flyButton" class="big-button">✈ &nbsp;FLY</button>
+    <p class="hint">or press Enter</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pauseScreen" class="screen hidden">
+  <div class="card">
+    <h1>PAUSED</h1>
+    <p class="tagline">The islands will wait. The fuel will not.</p>
+    <button id="resumeButton" class="big-button">RESUME</button>
+    <button id="menuButton" class="ghost-button">Back to menu</button>
+  </div>
+</div>
+
+<!-- Crash -->
+<div id="crashScreen" class="screen hidden">
+  <div class="card">
+    <h1>FLIGHT OVER</h1>
+    <p class="crash-reason" id="crashReason">CRASHED INTO TERRAIN</p>
+    <p class="score-line" id="crashScore">SCORE 0 · RINGS 0/6</p>
+    <button id="retryButton" class="big-button">↻ &nbsp;FLY AGAIN</button>
+    <p class="hint">or press Enter</p>
+  </div>
+</div>
+
+<!-- Mission complete -->
+<div id="completeScreen" class="screen hidden">
+  <div class="card">
+    <h1>🛬 MISSION COMPLETE</h1>
+    <p class="tagline">Six rings, one runway, wheels down in one piece.</p>
+    <p class="final-score"><span id="finalScore">0</span> PTS</p>
+    <p class="breakdown" id="finalBreakdown"></p>
+    <button id="againButton" class="big-button">↻ &nbsp;FLY AGAIN</button>
+    <button id="completeMenuButton" class="ghost-button">Back to menu</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
